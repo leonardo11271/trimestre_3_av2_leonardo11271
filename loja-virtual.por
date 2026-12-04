@@ -203,23 +203,9 @@ limpa()
 					leia(tecla_pausa)
     }  
 
+    funcao exibir_menu_principal() {
 
-
-
-
-
-
-
-
-	funcao inicio()
-	{
-
-
-		// 1. LAÇO PRINCIPAL DO SISTEMA
-		enquanto (opcao_menu_principal != 0)
-		{
-			// Limpa a tela a cada iteração para manter o menu organizado
-			limpa()
+      limpa()
 
 			escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
 			escreva("----------------------------------------\n")
@@ -230,7 +216,102 @@ limpa()
 			escreva("4. Remover Item do Carrinho (DELETE)\n")
 			escreva("0. Finalizar Compra e Ir ao Pagamento\n")
 			escreva("Escolha uma opção: ")
-			leia(opcao_menu_principal)
+      leia(opcao_pagamento)
+
+			escolha (opcao_pagamento)
+			{
+				caso 1:
+					valor_desconto = valor_total_bruto * 0.10
+					valor_final = valor_total_bruto - valor_desconto
+					pare
+					
+				caso 2:
+					valor_desconto = 0.0
+					valor_final = valor_total_bruto
+					pare
+					
+				caso contrario:
+					escreva("\nOpção inválida! Processando valor normal.\n")
+					valor_desconto = 0.0
+					valor_final = valor_total_bruto
+					pare
+      }
+
+
+
+
+    }
+
+    funcao  exibir_menu_pagamento() {
+
+          limpa()
+		  se (valor_total_bruto > 0)
+		  {
+			escreva("--- FORMA DE PAGAMENTO ---")
+			escreva("\n1. Pagamento via PIX (10% de desconto)")
+			escreva("\n2. Cartão de Crédito (Valor normal)")
+			escreva("\nEscolha a forma de pagamento: ")
+			leia(opcao_pagamento)
+
+			escolha (opcao_pagamento)
+			{
+				caso 1:
+					valor_desconto = valor_total_bruto * 0.10
+					valor_final = valor_total_bruto - valor_desconto
+					pare
+					
+				  caso 2:
+					valor_desconto = 0.0
+					valor_final = valor_total_bruto
+					pare
+					
+				  caso contrario:
+					escreva("\nOpção inválida! Processando valor normal.\n")
+					valor_desconto = 0.0
+					valor_final = valor_total_bruto
+					pare
+			}
+
+    } 
+
+
+
+      }
+
+    funcao exibir_nota_fiscal() { 
+
+
+      limpa()
+			escreva("========================================\n")
+			escreva("🧾 NOTA FISCAL - LOJA VIRTUAL 🧾\n")
+			escreva("========================================\n")
+			escreva("Itens comprados:\n")
+    } 
+      funcao listar_itens_comprados() {
+
+			  se (qtd_carrinho_prod1 > 0) {
+				escreva("- ", qtd_carrinho_prod1, "x Camisa Esportiva = R$ ", (qtd_carrinho_prod1 * preco_prod1), "\n")
+			  }
+			  se (qtd_carrinho_prod2 > 0) {
+				escreva("- ", qtd_carrinho_prod2, "x Boné Casual = R$ ", (qtd_carrinho_prod2 * preco_prod2), "\n")
+			  }
+			  se (qtd_carrinho_prod3 > 0) {
+				escreva("- ", qtd_carrinho_prod3, "x Tênis de Corrida = R$ ", (qtd_carrinho_prod3 * preco_prod3), "\n")
+			  }
+    
+
+      }
+    
+
+
+	funcao inicio() {
+
+
+		// 1. LAÇO PRINCIPAL DO SISTEMA
+		enquanto (opcao_menu_principal != 0)
+		{
+			// Limpa a tela a cada iteração para manter o menu organizado
+			
 
 			escolha (opcao_menu_principal)
 			{
@@ -282,61 +363,10 @@ limpa()
                             (qtd_carrinho_prod3 * preco_prod3)
 
 		// 2. ETAPA DE PAGAMENTO
-		limpa()
-		se (valor_total_bruto > 0)
-		{
-			escreva("--- FORMA DE PAGAMENTO ---")
-			escreva("\n1. Pagamento via PIX (10% de desconto)")
-			escreva("\n2. Cartão de Crédito (Valor normal)")
-			escreva("\nEscolha a forma de pagamento: ")
-			leia(opcao_pagamento)
-
-			escolha (opcao_pagamento)
-			{
-				caso 1:
-					valor_desconto = valor_total_bruto * 0.10
-					valor_final = valor_total_bruto - valor_desconto
-					pare
-					
-				caso 2:
-					valor_desconto = 0.0
-					valor_final = valor_total_bruto
-					pare
-					
-				caso contrario:
-					escreva("\nOpção inválida! Processando valor normal.\n")
-					valor_desconto = 0.0
-					valor_final = valor_total_bruto
-					pare
-			}
+		
 
 			// 3. NOTA FISCAL DETALHADA
-			limpa()
-			escreva("========================================\n")
-			escreva("🧾 NOTA FISCAL - LOJA VIRTUAL 🧾\n")
-			escreva("========================================\n")
-			escreva("Itens comprados:\n")
-
-			se (qtd_carrinho_prod1 > 0) {
-				escreva("- ", qtd_carrinho_prod1, "x Camisa Esportiva = R$ ", (qtd_carrinho_prod1 * preco_prod1), "\n")
-			}
-			se (qtd_carrinho_prod2 > 0) {
-				escreva("- ", qtd_carrinho_prod2, "x Boné Casual = R$ ", (qtd_carrinho_prod2 * preco_prod2), "\n")
-			}
-			se (qtd_carrinho_prod3 > 0) {
-				escreva("- ", qtd_carrinho_prod3, "x Tênis de Corrida = R$ ", (qtd_carrinho_prod3 * preco_prod3), "\n")
-			}
-
-			escreva("----------------------------------------\n")
-			escreva("Valor total bruto: R$ ", valor_total_bruto, "\n")
-			escreva("Desconto aplicado: R$ ", valor_desconto, "\n")
-			escreva("Valor final a pagar: R$ ", valor_final, "\n")
-			escreva("========================================\n")
-			escreva("Obrigado por comprar conosco!\n")
-		}
-		senao
-		{
-			escreva("Carrinho vazio. Compra cancelada.\n")
-		}
+			
+			
 	}
 }
